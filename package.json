@@ -1,0 +1,23 @@
+{
+  "name": "cheatsheet",
+  "version": "1.0.0",
+  "description": "Exam-ready cheatsheet generator for PDF and PPTX files",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "jszip": "^3.10.1",
+    "multer": "^2.1.1",
+    "pdf-parse": "^2.4.5"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

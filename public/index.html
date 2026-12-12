@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cheatsheet for Exam Ready Notes</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <button id="home-btn" class="sidebar-home" type="button">Cheatsheet</button>
+          <p class="sidebar-label">Saved Notes</p>
+          <button id="new-sheet-btn" class="secondary-btn" type="button">
+            Generate More
+          </button>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <p class="empty-note">Your previous cheatsheets will appear here.</p>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <section id="upload-view" class="view active">
+          <header class="hero">
+            <div class="hero-copy">
+              <p class="eyebrow">Exam-Ready Notes</p>
+              <h1>Cheatsheet for exam ready notes.</h1>
+              <p class="hero-text">
+                Upload lecture slides or notes and get a sharper revision sheet
+                with key concepts, writeable points, and likely exam questions.
+              </p>
+            </div>
+          </header>
+
+          <section class="card upload-card">
+            <form id="upload-form" class="upload-form">
+              <label class="file-drop" for="document">
+                <input
+                  id="document"
+                  name="document"
+                  type="file"
+                  accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                />
+                <span class="drop-title">Choose a file</span>
+                <span id="file-label" class="drop-subtitle">
+                  Drop a `PDF` or `PPTX`, up to 20 MB.
+                </span>
+              </label>
+
+              <div id="progress-wrap" class="progress-wrap hidden">
+                <div class="progress-meta">
+                  <span id="progress-text">Uploading...</span>
+                  <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div id="progress-bar" class="progress-bar"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="primary-btn">Generate Cheatsheet</button>
+            </form>
+            <p id="status" class="status"></p>
+          </section>
+        </section>
+
+        <section id="result-view" class="view hidden">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Generated Output</p>
+              <h1 id="result-title">Cheatsheet for Exam Ready Notes</h1>
+              <p id="result-file" class="hero-text"></p>
+            </div>
+
+            <div class="action-row">
+              <button id="copy-btn" class="secondary-btn" type="button">Copy</button>
+              <button id="download-btn" class="secondary-btn" type="button">Download</button>
+            </div>
+          </div>
+
+          <div class="stack">
+            <article class="card">
+              <h3>Overview</h3>
+              <ul id="overview-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Core Keywords</h3>
+              <div id="keywords-list" class="tag-list"></div>
+            </article>
+
+            <article class="card">
+              <h3>Key Concepts</h3>
+              <ul id="concepts-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Detailed Notes</h3>
+              <ul id="detailed-notes-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Must Remember</h3>
+              <ul id="must-remember-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Quick Flow</h3>
+              <ol id="quick-flow-list"></ol>
+            </article>
+
+            <article class="card">
+              <h3>Likely Questions</h3>
+              <ul id="questions-list"></ul>
+            </article>
+
+            <article class="card">
+              <h3>Ready-to-Write Answers</h3>
+              <ul id="ready-answers-list"></ul>
+            </article>
+          </div>
+
+          <article class="card">
+            <h3>Answer Frame</h3>
+            <ul id="answer-frame-list"></ul>
+          </article>
+
+          <article class="card preview-card">
+            <h3>Source Preview</h3>
+            <ul id="preview-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="generation-overlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-card">
+        <p class="eyebrow">Please Wait</p>
+        <h2>Generating exam ready notes</h2>
+        <p class="overlay-text">We are shaping your source into a cleaner revision sheet.</p>
+        <div class="overlay-track">
+          <div id="overlay-bar" class="overlay-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="delete-overlay" class="overlay hidden" aria-hidden="true">
+      <div class="overlay-card confirm-card">
+        <p class="eyebrow">Delete Note</p>
+        <h2>Remove this cheatsheet?</h2>
+        <p class="overlay-text">
+          This will permanently remove the saved note from the sidebar history.
+        </p>
+        <div class="confirm-actions">
+          <button id="cancel-delete-btn" class="secondary-btn" type="button">Cancel</button>
+          <button id="confirm-delete-btn" class="primary-btn" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
